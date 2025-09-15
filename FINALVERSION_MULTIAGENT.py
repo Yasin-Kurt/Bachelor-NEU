@@ -79,11 +79,12 @@ HARD_PERIOD = 10_000
 USE_NOISYNETS = False
 USE_C51 = False
 USE_MALFUNCTIONS = True
-# =========================================================
-#                     REPRO SEEDING UTILS
-# =========================================================
 
 
+
+# =========================================================
+#                     CREATE SEEDS
+# =========================================================
 def make_seeds(salt: str, n: int, max_seed: int = 1_000_000):
     seeds = []
     i = 0
@@ -114,7 +115,7 @@ print(
     f"[Eval Seeds] VAL={len(VAL_SEEDS)} fp={VAL_FP[:12]}..., TEST={len(TEST_SEEDS)} fp={TEST_FP[:12]}...")
 
 # =========================================================
-#                       NETWORKS
+#                 NETWORKS
 # =========================================================
 
 
@@ -292,7 +293,7 @@ def c51_projection(next_probs, rewards, dones, gamma, z):
     return m
 
 # =========================================================
-#                   REPLAY BUFFER (PER/Uniform)
+#          REPLAY BUFFER (Prioritized Experience replay vs normal experience replay)
 # =========================================================
 
 
@@ -496,7 +497,7 @@ class NStepBuffer:
 
 
 # =========================================================
-#                     BUILD NETWORKS
+#                         BUILD NETWORKS
 # =========================================================
 # Bestimme obs_dim dynamisch
 _tmp_env = RailEnv(
@@ -596,7 +597,7 @@ while transitions_added < REPLAY_PREFILL:
 print(f"✅ Prefill abgeschlossen: {len(replay)} Samples")
 
 # =========================================================
-#                   Helpers
+#                 Helpers
 # =========================================================
 
 
